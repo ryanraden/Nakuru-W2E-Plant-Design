@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nakuru County W2E Plant: Conceptual Process Flow & Site Layout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .flow-arrow {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flow-arrow::after {
+            content: '⬇';
+            font-size: 2.5rem;
+            color: #9CA3AF;
+            margin: 0.5rem 0;
+        }
+        .grid-area, .flow-block {
+            transition: all 0.3s ease-in-out;
+        }
+        .grid-area:hover, .flow-block:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: #10B981;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .modal-content-container {
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+        .modal.active .modal-content-container {
+             transform: scale(1);
+             opacity: 1;
+        }
+        .sub-process-item {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-left: 3px solid #10B981;
+            transition: background-color 0.2s;
+        }
+         .sub-process-item:hover {
+            background-color: #f3f4f6;
+        }
+        .sub-process-item h5 {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .sub-process-item p {
+             margin-top: 0.25rem;
+        }
+        .nav-button {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+            background-color: #e5e7eb;
+            color: #374151;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .nav-button:hover {
+            background-color: #d1d5db;
+        }
+        .nav-button.next {
+            background-color: #10B981;
+            color: white;
+        }
+        .nav-button.next:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- Header Section -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-900">Nakuru County W2E Plant</h1>
+            <p class="text-lg md:text-xl text-emerald-600 mt-2">Conceptual Process Flow & Site Layout</p>
+        </header>
+
+        <!-- Tabs for switching views -->
+        <div class="flex justify-center flex-wrap mb-8 border-b border-gray-200">
+            <button data-tab="process-flow-view" class="tab-button active text-sm md:text-base font-medium py-3 px-6 rounded-t-lg focus:outline-none">Process Flow</button>
+            <button data-tab="site-layout-view" class="tab-button text-sm md:text-base font-medium py-3 px-6 rounded-t-lg focus:outline-none">Site Layout</button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- 1. Conceptual Process Flow Diagram -->
+            <section id="process-flow-view" class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center mb-2">Conceptual Process Flow Schematic</h2>
+                <p class="text-center text-gray-500 mb-8">Click on any process block for more details.</p>
+                <div class="flex flex-col items-center w-full">
+                     <!-- Step 1: Waste Reception -->
+                    <div class="flex flex-col items-center">
+                        <div id="reception-block" class="flow-block cursor-pointer bg-blue-100 border-2 border-blue-300 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center shadow"
+                             data-title="1. Waste Reception & Preprocessing"
+                             data-description="This is the entry point for all municipal solid waste (MSW). Click a step below for details. <div class='sub-process-item cursor-pointer' data-detail='The weighbridge is a large, industrial scale used to weigh entire trucks. This provides critical data on the quantity of incoming waste from different sources, which is essential for operational planning, efficiency tracking, and transparent billing.'><h5>Step 1.1: Truck Weighbridge</h5><p>Incoming trucks are weighed to record the amount of waste received.</p></div> <div class='sub-process-item cursor-pointer' data-detail='This is a large, enclosed building designed to contain odors and prevent litter from spreading. Trucks back into designated bays and tip their loads into a large pit or onto a concrete floor. Maintaining negative air pressure helps control dust and smells.'><h5>Step 1.2: Reception & Tipping Hall</h5><p>Trucks unload waste in an enclosed hall.</p></div> <div class='sub-process-item cursor-pointer' data-detail='Before advanced processing, the raw waste is moved onto a conveyor for a first pass of sorting. Staff manually remove oversized items (like furniture), hazardous materials (like propane tanks), or items that could damage machinery (like long cables or heavy metal objects).'><h5>Step 1.3: Initial Segregation</h5><p>Bulky or hazardous items are removed to protect machinery.</p></div> <hr class='my-4'><div><span class='nav-button next' data-target='mrf-block'>Next Step: MRF</span></div>">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            <h3 class="font-semibold text-blue-800">Waste Reception & Preprocessing</h3>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Weighbridge, Tipping Hall, Segregation</p>
+                    </div>
+
+                    <div class="flow-arrow"></div>
+
+                    <!-- Step 2: MRF -->
+                    <div class="flex flex-col items-center">
+                         <div id="mrf-block" class="flow-block cursor-pointer bg-indigo-100 border-2 border-indigo-300 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center shadow"
+                              data-title="2. Material Recovery Facility (MRF)"
+                              data-description="Here, recyclable materials are sorted out from the waste stream. Click a step below for details.<div class='sub-process-item cursor-pointer' data-detail='The waste is fed into large, rotating cylindrical screens called trommels. These screens have holes of different sizes, allowing smaller items (like organic waste) to fall through while larger items (like plastics and cans) continue on. Advanced separators may also use air jets to separate heavy items from light ones.'><h5>Step 2.1: Mechanical Sorting</h5><p>Advanced separators and rotating trommel screens sort waste.</p></div><div class='sub-process-item cursor-pointer' data-detail='The mechanically sorted waste travels on conveyor belts past trained personnel. Each person is responsible for picking specific types of materials (e.g., clear plastic, colored plastic, cardboard) and dropping them into bunkers below. This quality control step is crucial for ensuring the recyclables are clean enough to be sold.'><h5>Step 2.2: Manual Sorting</h5><p>Staff perform quality control and separate materials.</p></div><div class='sub-process-item cursor-pointer' data-detail='Once sorted, the individual materials (paper, metals, plastics) are fed into balers, which are powerful hydraulic presses that compact them into dense, uniform bales. These bales are easy to store and transport to manufacturers who will use them to create new products. This generates a direct revenue stream for the plant.'><h5>Step 2.3: Baling & Sales</h5><p>Sorted recyclables are compressed into bales and sold.</p></div><hr class='my-4'><div><span class='nav-button' data-target='reception-block'>Previous Step: Reception</span><span class='nav-button next' data-target='thermal-block'>Next Step: Thermal Conversion</span></div>">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
+                            <h3 class="font-semibold text-indigo-800">Material Recovery (MRF)</h3>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Sorting of Recyclables</p>
+                    </div>
+                    
+                    <div class="flow-arrow"></div>
+
+                    <!-- Step 3: Thermal Conversion -->
+                    <div class="flex flex-col items-center">
+                        <div id="thermal-block" class="flow-block cursor-pointer bg-orange-100 border-2 border-orange-300 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center shadow"
+                             data-title="3. Thermal Conversion Unit"
+                             data-description="This unit breaks down non-recyclable waste (including organics) into energy and valuable by-products. Click a step below for details.<div class='sub-process-item cursor-pointer' data-detail='The remaining, non-recyclable waste is known as Refuse-Derived Fuel (RDF). This material is fed into industrial shredders that cut it into small, consistent pieces. This increases the surface area and ensures that the material reacts evenly and efficiently in the thermal chamber.'><h5>Step 3.1: Feedstock Preparation</h5><p>The remaining waste is shredded into a uniform size.</p></div><div class='sub-process-item cursor-pointer' data-detail='Inside a sealed vessel with very little oxygen, the shredded waste is heated to very high temperatures (over 700°C). Instead of burning, the material breaks down chemically (thermolysis) into two main products: a hydrogen-rich synthetic gas (Syngas) and a solid, carbon-rich residue called Char.'><h5>Step 3.2: Gasification/Pyrolysis</h5><p>In a low-oxygen chamber, waste is broken down into Syngas and Solid Residue.</p></div><p class='mt-4 font-semibold'>From here, the process splits into two paths.</p><hr class='my-4'><div><span class='nav-button' data-target='mrf-block'>Previous Step: MRF</span><span class='nav-button next' data-target='power-block'>Follow Energy Path ➔</span><span class='nav-button next' data-target='byproduct-block'>Follow Materials Path ➔</span></div>">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.657 7.343A8 8 0 0117.657 18.657z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1014.12 11.88a3 3 0 00-4.242 4.242z" /></svg>
+                            <h3 class="font-semibold text-orange-800">Thermal Conversion</h3>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Gasification / Pyrolysis</p>
+                    </div>
+                 
+                    <!-- Diverging paths -->
+                    <div class="mt-4 flex flex-col items-center w-full">
+                        <!-- Branching Connector Graphic -->
+                        <div class="w-full flex justify-center items-center h-16">
+                            <!-- SVG for desktop -->
+                            <svg class="w-full max-w-lg h-full hidden md:block text-gray-300">
+                                <!-- Vertical line down from center -->
+                                <line x1="50%" y1="0" x2="50%" y2="50%" stroke="currentColor" stroke-width="2" />
+                                <!-- Horizontal line -->
+                                <line x1="25%" y1="50%" x2="75%" y2="50%" stroke="currentColor" stroke-width="2" />
+                                <!-- Vertical line down to left branch -->
+                                <line x1="25%" y1="50%" x2="25%" y2="100%" stroke="currentColor" stroke-width="2" />
+                                <!-- Vertical line down to right branch -->
+                                <line x1="75%" y1="50%" x2="75%" y2="100%" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            <!-- Simple Arrow for mobile -->
+                            <div class="text-4xl text-gray-400 my-4 md:hidden">⬇</div>
+                        </div>
+                    
+                        <!-- Container for parallel paths -->
+                        <div class="w-full flex flex-col md:flex-row justify-center items-start">
+                        
+                            <!-- Left Column: Energy Path -->
+                            <div class="w-full md:w-1/2 flex flex-col items-center px-4">
+                                <div id="power-block" class="flow-block cursor-pointer bg-emerald-100 border-2 border-emerald-300 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center shadow text-center"
+                                     data-title="4a. Power Block (Energy Path)"
+                                     data-description="This is where the syngas is converted into electricity. Click a step below for details.<div class='sub-process-item cursor-pointer' data-detail='The hot syngas from the thermal unit passes through a series of filters, scrubbers, and condensers. This process removes particulates (soot), tars, and acidic compounds. This step is critical to protect the downstream engine/turbine from corrosion and damage.'><h5>Step 4a.1: Gas Cleaning</h5><p>The raw syngas is cooled and cleaned to remove impurities.</p></div><div class='sub-process-item cursor-pointer' data-detail='The clean, cool syngas is piped to an internal combustion engine (similar to a natural gas engine) or a gas turbine. The gas is used as fuel, and its combustion drives pistons or spins turbine blades, converting the chemical energy of the gas into mechanical, rotational energy.'><h5>Step 4a.2: Turbine/Gas Engine</h5><p>Clean syngas is combusted to create mechanical energy.</p></div><hr class='my-4'><div><span class='nav-button' data-target='thermal-block'>Previous Step: Thermal</span><span class='nav-button next' data-target='grid-block'>Next Step: Grid Interconnection</span></div>">
+                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                                    <h3 class="font-semibold text-emerald-800">Power Block</h3>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Gas Cleaning, Turbines</p>
+                                <div class="text-4xl text-gray-400 my-4">⬇</div>
+                                <div id="grid-block" class="flow-block cursor-pointer bg-yellow-100 border-2 border-yellow-300 rounded-lg p-4 w-48 h-24 flex flex-col justify-center items-center shadow text-center"
+                                     data-title="5a. Grid Interconnection"
+                                     data-description="The final stage of power generation. Click a step below for details.<div class='sub-process-item cursor-pointer' data-detail='The rotating shaft of the engine/turbine is connected to a generator. As the shaft spins, the generator converts the mechanical energy into electrical energy through electromagnetic induction. This produces electricity ready for the grid.'><h5>Step 5a.1: Electricity Generation</h5><p>The mechanical energy drives a generator to produce electricity.</p></div><div class='sub-process-item cursor-pointer' data-detail='The electricity produced is sent to a substation on-site. Here, transformers increase the voltage to match the national grid standards. Switchgear and control systems ensure the power is stable and can be safely transmitted to the grid for distribution and sale to consumers.'><h5>Step 5a.2: Grid Synchronization</h5><p>Transformers and switchgear safely transmit the power to the national grid.</p></div><hr class='my-4'><div><span class='nav-button' data-target='power-block'>Previous Step: Power Block</span></div>">
+                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>
+                                    <h3 class="font-semibold text-yellow-800">Grid Interconnection</h3>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Materials Path -->
+                            <div class="w-full md:w-1/2 flex flex-col items-center px-4 mt-8 md:mt-0">
+                                <div id="byproduct-block" class="flow-block cursor-pointer bg-purple-100 border-2 border-purple-300 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center shadow"
+                                     data-title="4b. By-Product Recovery (Materials Path)"
+                                     data-description="The solid residue (char) is processed to extract valuable materials. Click a step below for details.<div class='sub-process-item cursor-pointer' data-detail='The char may contain small fragments of metal that survived the thermal process. These are removed using magnets (for steel) and eddy current separators (for aluminum). This recovered metal is then sold as scrap, adding another revenue stream.'><h5>Step 4b.1: Metal Separation</h5><p>Remaining metals are separated from the char for sale as recyclables.</p></div><div class='sub-process-item cursor-pointer' data-detail='The remaining carbon-rich char is a valuable raw material. It can be further processed (e.g., steamed) to create activated carbon, which is used in water and air filters. It can also be refined into carbon black, a pigment used in tires, plastics, and inks. These are high-value industrial commodities.'><h5>Step 4b.2: Char Upgrading</h5><p>The char is refined into valuable products like activated carbon.</p></div><hr class='my-4'><div><span class='nav-button' data-target='thermal-block'>Previous Step: Thermal</span><span class='nav-button next' data-target='residue-block'>Next Step: Residue Handling</span></div>">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+                                    <h3 class="font-semibold text-purple-800">By-Product Recovery</h3>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Carbon, Metals, etc.</p>
+                                <div class="text-4xl text-gray-400 my-4">⬇</div>
+                                <div id="residue-block" class="flow-block cursor-pointer bg-gray-200 border-2 border-gray-400 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center shadow"
+                                     data-title="5b. Residue Handling"
+                                     data-description="This is the final step for all non-combustible material. Click a step below for details.<div class='sub-process-item cursor-pointer' data-detail='The fine ash captured from the gas cleaning system and any unusable residue from the char upgrading process are collected. This material is cooled in a controlled environment.'><h5>Step 5b.1: Ash Collection & Hardening</h5><p>Ash from the gas cleaning system and by-product unit is collected and cooled.</p></div><div class='sub-process-item cursor-pointer' data-detail='To ensure environmental safety, the collected ash is mixed with reagents like cement and water. This process, known as solidification/stabilization, binds heavy metals within a solid, concrete-like matrix, preventing them from leaching into the soil or groundwater.'><h5>Step 5b.2: Stabilization</h5><p>Ash is mixed with cement to make it chemically stable and non-hazardous.</p></div><div class='sub-process-item cursor-pointer' data-detail='The resulting stabilized material is tested to confirm it meets strict environmental standards. Once approved, this inert, solid residue (representing only about 10% of the original waste volume) is transported to a specially licensed landfill for safe and permanent disposal.'><h5>Step 5b.3: Safe Disposal</h5><p>The stabilized, inert ash is transported to a specialized landfill.</p></div><hr class='my-4'><div><span class='nav-button' data-target='byproduct-block'>Previous Step: By-Products</span></div>">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    <h3 class="font-semibold text-gray-800">Residue Handling</h3>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Stabilized Ash Disposal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Conceptual Site Layout -->
+            <section id="site-layout-view" class="hidden bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center mb-2">Conceptual Site Layout (25 Acres)</h2>
+                <p class="text-center text-gray-500 mb-8">Click on any zone for more information.</p>
+                <div class="w-full aspect-[4/3] md:aspect-[2/1] bg-green-50 border-2 border-dashed border-green-300 rounded-lg p-4">
+                    <div class="grid grid-cols-5 grid-rows-4 gap-2 h-full">
+
+                        <!-- Waste Reception: 6 acres -->
+                        <div class="grid-area cursor-pointer col-span-3 row-span-2 bg-blue-200 rounded-lg p-2 flex flex-col justify-center items-center text-center"
+                             data-title="Waste Reception & Segregation (6 Acres)"
+                             data-description="This is the largest zone by footprint, designed for high-volume truck traffic and initial waste processing. It includes:<ul><li class='mt-2'><strong>Weighbridge Area:</strong> Two-way scales for incoming and outgoing trucks to prevent bottlenecks.</li><li class='mt-2'><strong>Tipping Hall:</strong> A large, enclosed building where up to 10 trucks can unload simultaneously into a waste bunker. It's kept under negative air pressure to control odors.</li><li class='mt-2'><strong>Material Recovery Facility (MRF):</strong> An integrated building with conveyor systems, trommel screens, and manual sorting stations.</li><li class='mt-2'><strong>Bale Storage Yard:</strong> An outdoor, covered area where compacted bales of recyclables (paper, plastic, metals) are stored before being sold.</li></ul>">
+                            <h4 class="font-bold text-blue-800 text-sm md:text-base">Waste Reception & Segregation</h4>
+                            <p class="font-medium text-blue-700 text-xs md:text-sm">(6 Acres)</p>
+                        </div>
+
+                        <!-- Admin: 2 acres -->
+                        <div class="grid-area cursor-pointer col-span-2 row-span-1 bg-gray-300 rounded-lg p-2 flex flex-col justify-center items-center text-center"
+                            data-title="Administration & Utilities (2 Acres)"
+                            data-description="This zone is the operational hub of the plant. It includes:<ul><li class='mt-2'><strong>Main Office Building:</strong> Houses management staff, meeting rooms, and employee welfare facilities.</li><li class='mt-2'><strong>Central Control Room:</strong> A high-tech center for monitoring all plant operations in real-time.</li><li class='mt-2'><strong>Maintenance Workshop:</strong> A fully equipped facility for servicing plant machinery and vehicles.</li><li class='mt-2'><strong>Utilities Infrastructure:</strong> Contains water treatment systems, electrical substations, and backup diesel generators.</li></ul>">
+                            <h4 class="font-bold text-gray-800 text-sm md:text-base">Admin & Utilities</h4>
+                            <p class="font-medium text-gray-700 text-xs md:text-sm">(2 Acres)</p>
+                        </div>
+                        
+                        <!-- Roads/Buffer: 2 acres -->
+                        <div class="grid-area cursor-pointer col-span-2 row-span-1 bg-green-200 rounded-lg p-2 flex flex-col justify-center items-center text-center"
+                             data-title="Roads & Greenbelt (2 Acres)"
+                             data-description="This land is dedicated to logistics and environmental management. It includes:<ul><li class='mt-2'><strong>Internal Road Network:</strong> Paved roads designed to handle heavy truck traffic safely and efficiently, connecting all major zones.</li><li class='mt-2'><strong>Parking Areas:</strong> Designated parking for staff and visitors, separate from the main truck routes.</li><li class='mt-2'><strong>Greenbelt Buffer:</strong> A perimeter of trees and vegetation that acts as a natural screen to reduce noise and visual impact on the surrounding area, and to promote local biodiversity.</li></ul>">
+                             <h4 class="font-bold text-green-800 text-sm md:text-base">Roads & Greenbelt</h4>
+                            <p class="font-medium text-green-700 text-xs md:text-sm">(2 Acres)</p>
+                        </div>
+
+                        <!-- Thermal Plant & Power Block: 8 acres -->
+                        <div class="grid-area cursor-pointer col-span-3 row-span-2 bg-orange-200 rounded-lg p-2 flex flex-col justify-center items-center text-center"
+                             data-title="Thermal Conversion & Power Block (8 Acres)"
+                             data-description="The core of the energy generation process. This highly secure zone includes:<ul><li class='mt-2'><strong>Feedstock Preparation Building:</strong> Where non-recyclable waste is shredded and prepared for the thermal unit.</li><li class='mt-2'><strong>Gasification/Pyrolysis Hall:</strong> A large, robust structure housing the thermal reactors.</li><li class='mt-2'><strong>Syngas Cleaning System:</strong> A complex array of filters, scrubbers, and cooling towers that purify the syngas.</li><li class='mt-2'><strong>Power Generation Hall:</strong> A sound-proofed building containing the gas engines/turbines and electricity generators.</li></ul>">
+                            <h4 class="font-bold text-orange-800 text-sm md:text-base">Thermal Conversion & Power Block</h4>
+                            <p class="font-medium text-orange-700 text-xs md:text-sm">(8 Acres)</p>
+                        </div>
+
+                        <!-- By-product Recovery: 4 acres -->
+                        <div class="grid-area cursor-pointer col-span-2 row-span-2 bg-purple-200 rounded-lg p-2 flex flex-col justify-center items-center text-center"
+                             data-title="By-Product Recovery & Storage (4 Acres)"
+                             data-description="This zone is focused on creating value from the solid residue of the thermal process. It includes:<ul><li class='mt-2'><strong>Char Processing & Upgrading Area:</strong> A facility to refine raw char into high-value products like activated carbon and carbon black.</li><li class='mt-2'><strong>Metal Separation & Storage:</strong> An area where recovered metals are sorted and stored before sale.</li><li class='mt-2'><strong>Finished Product Warehouse:</strong> A dedicated warehouse for storing packaged carbon products before they are shipped to customers.</li></ul>">
+                            <h4 class="font-bold text-purple-800 text-sm md:text-base">By-Product Recovery & Storage</h4>
+                            <p class="font-medium text-purple-700 text-xs md:text-sm">(4 Acres)</p>
+                        </div>
+                        
+                         <div class="grid-area cursor-pointer col-span-5 md:col-span-2 row-span-2 bg-slate-300 rounded-lg p-2 flex flex-col justify-center items-center text-center -order-1 md:order-1"
+                              data-title="Residue Handling Area (3 Acres)"
+                              data-description="This area ensures the safe disposal of the final, inert residue. It includes:<ul><li class='mt-2'><strong>Ash Silos:</strong> Where ash from the plant is safely stored before treatment.</li><li class='mt-2'><strong>Stabilization Building:</strong> A facility where ash is mixed with cement and other agents in a controlled process.</li><li class='mt-2'><strong>Curing & Testing Area:</strong> A designated zone where the stabilized blocks of ash can cure and be tested to ensure they are non-hazardous before being transported off-site for final disposal.</li></ul>">
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Residue Handling Area</h4>
+                            <p class="font-medium text-slate-700 text-xs md:text-sm">(3 Acres)</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="layout-modal" class="modal fixed inset-0 bg-black bg-opacity-60 z-40 hidden items-center justify-center p-4">
+        <div class="modal-content-container bg-white rounded-lg shadow-2xl w-full max-w-2xl transform transition-all scale-95 opacity-0 flex flex-col max-h-[90vh]">
+            <div class="flex-shrink-0 flex justify-between items-start p-6 border-b">
+                <h3 class="text-2xl font-bold text-gray-900" id="modal-title"></h3>
+                <button class="modal-close text-gray-400 hover:text-gray-600 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="overflow-y-auto p-6">
+                <div class="text-gray-600 leading-relaxed" id="modal-description">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabViews = document.querySelectorAll('main > section');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetViewId = button.getAttribute('data-tab');
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    tabViews.forEach(view => {
+                        view.id === targetViewId ? view.classList.remove('hidden') : view.classList.add('hidden');
+                    });
+                });
+            });
+
+            if (tabButtons.length > 0) tabButtons[0].click();
+
+            // Modal
+            const layoutModal = document.getElementById('layout-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const clickableAreas = document.querySelectorAll('.grid-area, .flow-block');
+
+            const openModal = (title, description) => {
+                modalTitle.textContent = title;
+                modalDescription.innerHTML = description;
+                
+                // Add listeners for main process navigation buttons
+                modalDescription.querySelectorAll('.nav-button[data-target]').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const targetId = e.target.dataset.target;
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            openModal(targetElement.dataset.title, targetElement.dataset.description);
+                        }
+                    });
+                });
+
+                // Add listeners for sub-process drill-down
+                modalDescription.querySelectorAll('.sub-process-item[data-detail]').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const subTitle = item.querySelector('h5').textContent;
+                        const subDetail = item.dataset.detail;
+                        const subProcessContent = `
+                            <p>${subDetail}</p>
+                            <hr class='my-4'>
+                            <div>
+                                <span class='nav-button back-button'>← Back to Process Overview</span>
+                            </div>
+                        `;
+                        openModal(subTitle, subProcessContent);
+
+                        // Add listener for the new back button
+                        const backButton = modalDescription.querySelector('.back-button');
+                        backButton.addEventListener('click', (ev) => {
+                            ev.stopPropagation();
+                            openModal(title, description); // Go back to the original view
+                        });
+                    });
+                });
+
+                if (!layoutModal.classList.contains('active')) {
+                    layoutModal.classList.remove('hidden');
+                    layoutModal.classList.add('flex');
+                    setTimeout(() => layoutModal.classList.add('active'), 10);
+                }
+            };
+
+            clickableAreas.forEach(area => {
+                area.addEventListener('click', () => {
+                    openModal(area.dataset.title, area.dataset.description);
+                });
+            });
+
+            // Generic Modal Close Logic
+            const closeModal = (modal) => {
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            };
+
+            const allModals = document.querySelectorAll('.modal');
+            allModals.forEach(modal => {
+                const closeButtons = modal.querySelectorAll('.modal-close');
+                closeButtons.forEach(button => button.addEventListener('click', () => closeModal(modal)));
+                modal.addEventListener('click', (e) => {
+                    if (e.currentTarget === e.target) {
+                        closeModal(modal);
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
